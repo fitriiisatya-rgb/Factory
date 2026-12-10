@@ -352,10 +352,17 @@ if ($method === 'POST' && $action === 'login') {
 
     unset($_SESSION['login_attempts'], $_SESSION['login_last_attempt']);
 
+    // A driver who used this page by mistake is sent on to the Driver Portal
+    // (same session, correct credentials) instead of being turned away.
+    if (array_intersect(ALLOWED_ROLES, Auth::currentRoles()) === [] && in_array('DRIVER', Auth::currentRoles(), true)) {
+        header('Location: /api/_driver-uat/');
+        exit;
+    }
+
     if (array_intersect(ALLOWED_ROLES, Auth::currentRoles()) === []) {
         $rejectedUsername = (string) $_SESSION['username'];
         Auth::logout();
-        renderLoginForm("Akun '{$rejectedUsername}' login berhasil, tapi bukan ADMIN, PPIC, akun divisi Produksi, atau akun FG. Driver login lewat Portal Driver.");
+        renderLoginForm("Akun '{$rejectedUsername}' login berhasil, tapi bukan ADMIN, PPIC, akun divisi Produksi, atau akun FG. Toko membuka link Portal Bakery dari Admin.");
         exit;
     }
 

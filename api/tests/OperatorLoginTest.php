@@ -553,6 +553,17 @@ runTest('OPLOGIN-19 Laporan Omset: Non-Toko counts what was handed over; Selesai
     expect(!str_contains($page['body'], '<td>Sales Eksekutif</td>'), 'an unshipped order must never count as omset');
 });
 
+runTest('OPLOGIN-20 A driver who logs in on the Admin/Divisi page is sent to the Driver Portal, not turned away; a wrong password still fails', function () use ($baseUrl) {
+    $h = new HttpOp($baseUrl);
+    $bad = $h->form('/_admin-login/', ['action' => 'login', 'username' => 'oplogin_driver', 'password' => 'salah-sekali-123']);
+    expect($bad['status'] === 200 && str_contains($bad['body'], 'Username atau password salah'), 'a wrong password must still be refused');
+    $r = $h->form('/_admin-login/', ['action' => 'login', 'username' => 'oplogin_driver', 'password' => 'DriverOpLogin#2026']);
+    expect($r['status'] === 302 && str_contains((string) ($r['location'] ?? ''), '_driver-uat'), 'expected a redirect to the Driver Portal, got ' . $r['status']);
+    $portal = $h->get('/_driver-uat/index.php?tab=tersedia');
+    expect($portal['status'] === 200, 'the redirected driver must be logged in on the portal, got ' . $portal['status']);
+    expect($h->get('/api/_ui-preview/?page=laporan')['status'] === 403, 'the driver still must not open Admin pages');
+});
+
 // ---------------------------------------------------------------------
 // Summary
 // ---------------------------------------------------------------------
