@@ -191,6 +191,15 @@ A "Panduan Leader Admin" PDF was offered but never requested.
 - Write to live only when the user explicitly asks (live DB, live files).
   Don't keep downloaded live backups.
 
+**Update 2026-12-10:** Driver login fix (commit `14c76d1`): a DRIVER who logs in
+on `/api/_admin-login/` is redirected to `/api/_driver-uat/` instead of being
+rejected (test OPLOGIN-20). Build = `dist/amor-factory-retur-toko.zip` at that
+commit. **Install on live is NOT confirmed** — the originating session had no
+browser/SSH; see `HANDOFF-PASANG-LIVE.md` (paste-ready for a chat that has a
+browser). Also learned: the local test env under the session scratchpad is wiped
+between sessions; `run-*.sh` need `mariadb-server` (`apt-get update && apt-get
+install -y mariadb-server`, then `mkdir -p /run/mysqld`).
+
 ## A7. Go-live checklist for week 3 (drivers + stores)
 
 1. Pengaturan → turn **Kirim tanpa menunggu FG OFF**.
