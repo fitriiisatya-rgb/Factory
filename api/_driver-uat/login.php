@@ -101,13 +101,21 @@ if ($method === 'POST') {
         exit;
     }
 
+    // An Admin/Divisi/FG account that is not a driver belongs in the Admin UI.
+    // (The Driver Portal still accepts ADMIN for previewing, but landing there
+    // straight after login confused shared phones that remembered this page.)
+    if (!in_array('DRIVER', Auth::currentRoles(), true)) {
+        header('Location: /api/_admin-login/');
+        exit;
+    }
+
     header('Location: ' . $return);
     exit;
 }
 
 header('Content-Type: text/html; charset=utf-8');
 if (Auth::currentUserId() !== null && array_intersect(['DRIVER', 'ADMIN'], Auth::currentRoles()) !== []) {
-    header('Location: index.php');
+    header('Location: ' . (in_array('DRIVER', Auth::currentRoles(), true) ? 'index.php' : '/api/_admin-login/'));
     exit;
 }
 driver_login_render_form();

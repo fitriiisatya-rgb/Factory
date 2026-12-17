@@ -564,6 +564,17 @@ runTest('OPLOGIN-20 A driver who logs in on the Admin/Divisi page is sent to the
     expect($h->get('/api/_ui-preview/?page=laporan')['status'] === 403, 'the driver still must not open Admin pages');
 });
 
+runTest('OPLOGIN-21 An Admin who logs in on the Driver login page is sent to the Admin login/UI, a driver still lands in the Driver Portal', function () use ($baseUrl, $adminUser, $adminPass) {
+    $a = new HttpOp($baseUrl);
+    $r = $a->form('/_driver-uat/login.php', ['username' => $adminUser, 'password' => $adminPass, 'return' => 'index.php']);
+    expect($r['status'] === 302 && str_contains((string) ($r['location'] ?? ''), '_admin-login'), 'expected the admin to be sent to the Admin login, got ' . $r['status'] . ' ' . ($r['location'] ?? ''));
+    $again = $a->get('/_driver-uat/login.php');
+    expect($again['status'] === 302 && str_contains((string) ($again['location'] ?? ''), '_admin-login'), 'an already-logged-in admin opening the driver login must also be sent to the Admin login');
+    $d = new HttpOp($baseUrl);
+    $dr = $d->form('/_driver-uat/login.php', ['username' => 'oplogin_driver', 'password' => 'DriverOpLogin#2026', 'return' => 'index.php']);
+    expect($dr['status'] === 302 && !str_contains((string) ($dr['location'] ?? ''), '_admin-login'), 'a driver must still land in the Driver Portal');
+});
+
 // ---------------------------------------------------------------------
 // Summary
 // ---------------------------------------------------------------------
