@@ -19,10 +19,10 @@ migrasi**.
 
 ## Berkas yang dipasang
 - Repo `fitriiisatya-rgb/Factory`, branch **`claude/gracious-heisenberg-m16irt`**
-  (tidak ada `master`/`main`), commit **`14c76d1`**.
+  (tidak ada `master`/`main`), commit **`1db2a0f`** atau yang lebih baru (memuat dua perbaikan login: driver di halaman Admin → Portal Driver, dan Admin di halaman login Driver → Admin UI; tes OPLOGIN-20/21).
 - Zip: **`dist/amor-factory-retur-toko.zip`** di commit itu (sha256 diawali
   `6a8352d7519ec83d`, ~1,2 MB, 353 berkas). Akar zip = folder `api/`.
-  Salinan bernama `amor-factory-2026-12-10-login-driver.zip` pernah dikirim ke
+  Salinan lama `amor-factory-2026-12-10-login-driver.zip` (hanya perbaikan pertama) dan `amor-factory-2026-12-17-login-admin-driver.zip` (keduanya) pernah dikirim ke
   pengguna di chat sebelumnya (mungkin sudah ada di Downloads mereka).
 - Zip tidak berisi `config.php` (sengaja). **Jangan hapus/timpa
   `api/app/config/config.php` di server.**
